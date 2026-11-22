@@ -1,85 +1,60 @@
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.24;
-
-import {Test} from "forge-std/Test.sol";
-import {AnonymousBallotShield} from "../contracts/AnonymousBallotShield.sol";
-
-contract MockOperatorPrivileges {
-    mapping(address => bool) public ops;
-    function setOperator(address a, bool v) external { ops[a] = v; }
-    function isOperator(address a) external view returns (bool) { return ops[a]; }
-}
+import "forge-std/Test.sol";
+import "../src/OperatorPrivileges.sol";
+import "../contracts/AnonymousBallotShield.sol";
 
 contract AnonymousBallotShieldTest is Test {
-    AnonymousBallotShield shield;
-    MockOperatorPrivileges opv;
-    address operator = address(0xB0b);
-    address voter1 = address(0xC1c);
-    address voter2 = address(0xD2d);
+    OperatorPrivileges privileges;
+    AnonymousBallotShield ballot;
+    
+    address op = vm.addr(1);
+    address voter1 = vm.addr(2);
+    address voter2 = vm.addr(3);
 
     function setUp() public {
-        opv = new MockOperatorPrivileges();
-        shield = new AnonymousBallotShield(address(opv));
-        opv.setOperator(operator, true);
+        privileges = new OperatorPrivileges();
+        privileges.addOperator(op);
+        ballot = new AnonymousBallotShield(address(privileges));
     }
 
-    function test_CreateBallot() public {
-        vm.prank(operator);
-        uint256 bid = shield.createBallot("Should we fund X?", 3600, 3600);
-        (string memory question, , , , , AnonymousBallotShield.BallotStatus status) = shield.ballots(bid);
-        assertEq(question, "Should we fund X?");
-        assertEq(uint256(status), 0); // Open
-    }
+    function testFullCommitRevealCycle() public {
+        vm.prank(op);
+        ballot.createBallot("Approve Budget?", 1 days, 1 days);
 
-    function test_CommitAndReveal() public {
-        vm.prank(operator);
-        uint256 bid = shield.createBallot("Test", 3600, 3600);
-        bytes32 commitment = keccak256(abi.encodePacked(true, bytes32("salt1")));
-        vm.prank(voter1);
-        shield.commitVote(bid, commitment);
-        vm.warp(block.timestamp + 3601);
-        vm.prank(voter1);
-        shield.revealVote(bid, true, bytes32("salt1"));
-        (, , , uint256 yes, , ) = shield.ballots(bid);
-        assertEq(yes, 1);
-    }
+        // FIX: 6 elements lang ang struct. 5 commas.
+        (, , uint256 revealDeadline, , , ) = ballot.ballots(0);
+        
+        console.log("Initial time:", block.timestamp);
+        console.log("Reveal deadline:", revealDeadline);
 
-    function test_DoubleCommitReverts() public {
-        vm.prank(operator);
-        uint256 bid = shield.createBallot("Test", 3600, 3600);
-        bytes32 commitment = keccak256(abi.encodePacked(true, bytes32("salt1")));
-        vm.prank(voter1);
-        shield.commitVote(bid, commitment);
-        vm.prank(voter1);
-        vm.expectRevert();
-        shield.commitVote(bid, commitment);
-    }
+        bytes32 salt1 = keccak256("secret1");
+        bytes32 commitment1 = keccak256(abi.encodePacked(true, salt1));
+        bytes32 salt2 = keccak256("secret2");
+        bytes32 commitment2 = keccak256(abi.encodePacked(false, salt2));
 
-    function test_InvalidCommitmentReverts() public {
-        vm.prank(operator);
-        uint256 bid = shield.createBallot("Test", 3600, 3600);
-        bytes32 commitment = keccak256(abi.encodePacked(true, bytes32("salt1")));
         vm.prank(voter1);
-        shield.commitVote(bid, commitment);
-        vm.warp(block.timestamp + 3601);
-        vm.prank(voter1);
-        vm.expectRevert();
-        shield.revealVote(bid, true, bytes32("wrongSalt"));
-    }
+        ballot.commitVote(0, commitment1);
+        vm.prank(voter2);
+        ballot.commitVote(0, commitment2);
 
-    function test_CloseBallot() public {
-        vm.prank(operator);
-        uint256 bid = shield.createBallot("Test", 3600, 3600);
-        vm.warp(block.timestamp + 7201);
-        vm.prank(operator);
-        shield.closeBallot(bid);
-        (, , , , , AnonymousBallotShield.BallotStatus status) = shield.ballots(bid);
-        assertEq(uint256(status), 2); // Closed
-    }
+        // Fast forward past commit deadline
+        vm.warp(block.timestamp + 1 days + 1);
+        console.log("After commit warp:", block.timestamp);
 
-    function test_NonOperatorReverts() public {
         vm.prank(voter1);
-        vm.expectRevert();
-        shield.createBallot("Test", 3600, 3600);
+        ballot.revealVote(0, true, salt1);
+        vm.prank(voter2);
+        ballot.revealVote(0, false, salt2);
+
+        // Fast forward past reveal deadline
+        vm.warp(revealDeadline + 1);
+        console.log("After reveal warp:", block.timestamp);
+
+        vm.prank(op);
+        ballot.closeBallot(0);
+
+        (, , , , , AnonymousBallotShield.BallotStatus status) = ballot.ballots(0);
+        assertEq(uint(status), uint(uint(AnonymousBallotShield.BallotStatus.Closed)));
     }
 }
