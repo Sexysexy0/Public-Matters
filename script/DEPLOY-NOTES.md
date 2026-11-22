@@ -795,3 +795,16 @@ Limitation:
 3. InfrastructureCircuitBreaker: 0xFd980DF1CB47c6fCCbBD500E677FF6EBeB8FE759
    - Emergency halt for critical infrastructure.
    - Refactored to use OperatorPrivileges (no hardcoded owner).
+
+## Anonymous Ballot Shield (2026-11-22)
+
+AnonymousBallotShield: 0xB989B73141cAC1c93589703622567e7FFE7Be251
+Constructor: OperatorPrivilegesV2 = 0x1ec4a1fB4e8D297DE39b3995Bcbbd8c5e7fcEF98
+
+Source-verified on Sepolia.
+
+Commit-Reveal Voting System:
+- Voters commit a hash of their vote (prevents vote buying).
+- After the deadline, voters reveal their vote with a secret salt.
+- If the hash doesn't match, the vote is rejected.
+- Used for anonymous governance and whistleblower protection.
