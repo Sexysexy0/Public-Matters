@@ -773,3 +773,25 @@ Limitation:
 - Commit: e5a1ef808
 - Etherscan verification: Verified (GUID tncf7zni8xxfkcyvatyluwdkfvwwkrg9y5k3iwabtbbnvb352j)
 - Sourcify job: 5ee25ddd-acb3-47ed-a4b0-201d41fe4889
+
+## WhistleblowerProtectionRegistry
+- Network: Sepolia
+- Contract: [ADDRESS]
+- Tx: [TX_HASH]
+- Deployer: 0x6bDf6D887038AB97957c2f57d05eDd0eb338589A
+- Tests: [X] passed, 0 failed
+- Verification: pending
+
+## Tech Council, Whistleblower, and Infrastructure Breaker (2026-11-22)
+
+1. TechCouncilGovernance: 0x3bAf81214A8318085Ee58df68691b70ad38f8dF9
+   - Meritocratic voting based on verifiable proof-of-work, not political appointment.
+   - Answers the flawed composition of NAIC (EO 131).
+
+2. WhistleblowerProtectionRegistry: 0xa31D788AD00902Ffb8cA2d4e709B117ECC841e6b
+   - Merkle root: 0xc559cb3b8754e04ebc7d4386792b41f9e016c75ee1580a14f4a1025a550cf060
+   - Protects anonymous sources using zero-knowledge proofs.
+
+3. InfrastructureCircuitBreaker: 0xFd980DF1CB47c6fCCbBD500E677FF6EBeB8FE759
+   - Emergency halt for critical infrastructure.
+   - Refactored to use OperatorPrivileges (no hardcoded owner).
