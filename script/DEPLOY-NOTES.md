@@ -828,3 +828,16 @@ Commit-Reveal Voting System:
 - AIAgentGuardianRegistry: Verified on Sepolia Etherscan (primary deploy: 0xEE3fD13ab83e2bB8Acd35ec418652f966593df31; also observed verified at 0xca46C86F4127315573D108b0Dc08a2b1aA9a4ADE).
 - HumanProvenanceRegistry (0xF45139F0944Bf994242EE0cFC0e539c3a86094d1): Submitted to Etherscan (GUID: xtgqkvtltq5q2m9xdg6bu4kjghgbw3zxntxgcnvq1hyzzz16kv) and Sourcify (Job: 8e798d80-017e-4b23-a59e-8c743262a6c0); check explorer tab once queue clears.
 - DecentralizedSearchIndex (0x93806144477F9f13C37a3452867C0c44C5ca29f2): Submitted to Etherscan (GUID: vtgi1iceghpwdqxeghvdgxhlugcjfhawtumnj9zmqdf9ed2qum) and Sourcify (Job: c1e88446-f283-4b22-ae87-1c45583d06bb); check explorer tab once queue clears.
+
+## Meritocratic Hiring & Tier Escalation (2026-11-23)
+
+1. MeritocraticHiringRegistry: 0x8109684a05d917dd560B58F4EBCBc2c5092124C8
+   - Blind hiring based on cryptographic proof of skills.
+   - Eliminates the backer system: no credentials = auto-rejected on-chain.
+   - Employers cannot bypass qualification checks.
+
+2. TierEscalationRegistry: 0x33d50C48CF116d99a803FB038802588C75511E45
+   - Enforces Lean Six Sigma escalation gates for AI support.
+   - Tier 1 tickets: AI can handle unlimited attempts.
+   - Tier 2 tickets: MAX 3 AI attempts, then MANDATORY human escalation.
+   - Flags "Critical Defect" if AI closes Tier 2 below satisfaction threshold.
