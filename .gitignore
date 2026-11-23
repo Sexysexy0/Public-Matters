@@ -43,3 +43,7 @@ deploy-temp/
 # Local backups and private notes
 foundry.toml.bak-*
 RECOGNITIONS_PRIVATE.md
+
+# Backups
+*.bak
+.workflow-backups/
