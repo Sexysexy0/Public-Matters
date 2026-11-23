@@ -823,3 +823,8 @@ Commit-Reveal Voting System:
 3. DecentralizedSearchIndex: 0x93806144477F9f13C37a3452867C0c44C5ca29f2
    - Human-curated search index with zero AI summaries.
    - Directly answers the demand for "Non-AI Google".
+
+## Verification & Address Notes (2026-11-23)
+- AIAgentGuardianRegistry: Verified on Sepolia Etherscan (primary deploy: 0xEE3fD13ab83e2bB8Acd35ec418652f966593df31; also observed verified at 0xca46C86F4127315573D108b0Dc08a2b1aA9a4ADE).
+- HumanProvenanceRegistry (0xF45139F0944Bf994242EE0cFC0e539c3a86094d1): Submitted to Etherscan (GUID: xtgqkvtltq5q2m9xdg6bu4kjghgbw3zxntxgcnvq1hyzzz16kv) and Sourcify (Job: 8e798d80-017e-4b23-a59e-8c743262a6c0); check explorer tab once queue clears.
+- DecentralizedSearchIndex (0x93806144477F9f13C37a3452867C0c44C5ca29f2): Submitted to Etherscan (GUID: vtgi1iceghpwdqxeghvdgxhlugcjfhawtumnj9zmqdf9ed2qum) and Sourcify (Job: c1e88446-f283-4b22-ae87-1c45583d06bb); check explorer tab once queue clears.
