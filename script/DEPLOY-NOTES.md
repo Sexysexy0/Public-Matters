@@ -808,3 +808,18 @@ Commit-Reveal Voting System:
 - After the deadline, voters reveal their vote with a secret salt.
 - If the hash doesn't match, the vote is rejected.
 - Used for anonymous governance and whistleblower protection.
+
+## Proof of Human, AI Guardian, and Pure Search (2026-11-23)
+
+1. HumanProvenanceRegistry: 0xF45139F0944Bf994242EE0cFC0e539c3a86094d1
+   - On-chain verification for human-made content (anti-AI deepfakes).
+   - Requires user to be registered in CivicSovereigntyRegistry.
+
+2. AIAgentGuardianRegistry: 0xEE3fD13ab83e2bB8Acd35ec418652f966593df31
+   - Enforces "On Behalf Of" logic for AI agents.
+   - AI agents cannot execute critical actions without Human Guardian approval.
+   - Daily quotas and instant revocation supported.
+
+3. DecentralizedSearchIndex: 0x93806144477F9f13C37a3452867C0c44C5ca29f2
+   - Human-curated search index with zero AI summaries.
+   - Directly answers the demand for "Non-AI Google".
