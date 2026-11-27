@@ -45,15 +45,11 @@ contract HumanProvenanceRegistry {
         // Verify that the sender is a registered human citizen
         CivicSovereigntyRegistry.Citizen memory citizen = civic.getCitizen(msg.sender);
         require(citizen.isRegistered, "Only registered citizens can verify content");
-        
+
         require(!records[contentHash].exists, "Content already registered");
 
-        records[contentHash] = ContentRecord({
-            creator: msg.sender,
-            contentHash: contentHash,
-            registeredAt: block.timestamp,
-            exists: true
-        });
+        records[contentHash] =
+            ContentRecord({creator: msg.sender, contentHash: contentHash, registeredAt: block.timestamp, exists: true});
 
         emit HumanContentRegistered(contentHash, msg.sender);
     }

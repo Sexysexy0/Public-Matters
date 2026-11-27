@@ -34,9 +34,9 @@ contract HumanProvenanceRegistryTest is Test {
         humanRegistry.registerHumanContent(CONTENT_HASH);
 
         assertTrue(humanRegistry.isHumanContent(CONTENT_HASH));
-        
+
         // Check creator
-        (address creator, , , bool exists) = humanRegistry.records(CONTENT_HASH);
+        (address creator,,, bool exists) = humanRegistry.records(CONTENT_HASH);
         assertEq(creator, humanCreator);
         assertTrue(exists);
     }

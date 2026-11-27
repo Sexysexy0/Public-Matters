@@ -4,8 +4,8 @@ import "./OperatorPrivileges.sol";
 
 /**
  * @title AIAgentGuardianRegistry
- * @notice Enforces that AI Agents cannot act autonomously. 
- *         Every AI must have a Human Guardian (Operator). 
+ * @notice Enforces that AI Agents cannot act autonomously.
+ *         Every AI must have a Human Guardian (Operator).
  *         Critical actions (like spawning new AI) require the Guardian's approval.
  */
 contract AIAgentGuardianRegistry {
@@ -13,8 +13,8 @@ contract AIAgentGuardianRegistry {
 
     struct Delegation {
         address humanGuardian;
-        bool isApproved;     // Has the human approved this specific AI to act?
-        uint256 dailyQuota;  // Limit how many actions the AI can do
+        bool isApproved; // Has the human approved this specific AI to act?
+        uint256 dailyQuota; // Limit how many actions the AI can do
         uint256 actionsUsed;
     }
 
@@ -40,12 +40,8 @@ contract AIAgentGuardianRegistry {
      */
     function assignGuardian(address aiAgent, uint256 dailyQuota) external onlyOperator {
         require(aiAgent != address(0), "aiAgent=0");
-        agentDelegations[aiAgent] = Delegation({
-            humanGuardian: msg.sender,
-            isApproved: true,
-            dailyQuota: dailyQuota,
-            actionsUsed: 0
-        });
+        agentDelegations[aiAgent] =
+            Delegation({humanGuardian: msg.sender, isApproved: true, dailyQuota: dailyQuota, actionsUsed: 0});
         emit GuardianAssigned(aiAgent, msg.sender);
     }
 
@@ -56,7 +52,7 @@ contract AIAgentGuardianRegistry {
         Delegation memory d = agentDelegations[msg.sender];
         require(d.isApproved, "AI Agent has no active guardian");
         // AI marks the action as pending (cannot execute yet)
-        pendingActions[msg.sender][actionHash] = false; 
+        pendingActions[msg.sender][actionHash] = false;
     }
 
     /**
@@ -79,7 +75,7 @@ contract AIAgentGuardianRegistry {
 
         d.actionsUsed++;
         pendingActions[msg.sender][actionHash] = false; // Consume approval
-        
+
         emit ActionExecuted(msg.sender, actionHash);
         // Logic for actual execution goes here (e.g., calling another contract)
     }

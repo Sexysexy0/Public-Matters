@@ -7,7 +7,7 @@ import "../src/AIAgentGuardianRegistry.sol";
 contract AIAgentGuardianRegistryTest is Test {
     OperatorPrivileges privileges;
     AIAgentGuardianRegistry guardianRegistry;
-    
+
     address humanGuardian = vm.addr(1);
     address aiAgent = vm.addr(2);
     bytes32 constant ACTION = keccak256("Spawn-New-Agent");
@@ -34,7 +34,7 @@ contract AIAgentGuardianRegistryTest is Test {
         // 4. AI executes
         vm.prank(aiAgent);
         guardianRegistry.executeAction(ACTION);
-        
+
         (,,, uint256 actionsUsed) = guardianRegistry.agentDelegations(aiAgent);
         assertEq(actionsUsed, 1);
     }

@@ -11,19 +11,19 @@ contract DecentralizedSearchIndex {
     OperatorPrivileges public immutable privileges;
 
     struct SearchResult {
-        bytes32 urlHash;      // Hash of the URL
-        string url;           // The actual URL (or IPFS hash if you want full decentralization)
-        address curator;      // Human who added it
+        bytes32 urlHash; // Hash of the URL
+        string url; // The actual URL (or IPFS hash if you want full decentralization)
+        address curator; // Human who added it
         uint256 upvotes;
         uint256 timestamp;
     }
 
     // queryHash => list of search results
     mapping(bytes32 => SearchResult[]) public searchIndex;
-    
+
     // Prevent double upvoting
     mapping(bytes32 => mapping(address => bool)) public hasUpvoted;
-    
+
     // Track if a URL is already added for a query to prevent spam
     mapping(bytes32 => mapping(bytes32 => bool)) public urlExists;
 
@@ -46,15 +46,11 @@ contract DecentralizedSearchIndex {
     function addResult(bytes32 queryHash, string calldata url) external onlyOperator {
         bytes32 urlHash = keccak256(abi.encodePacked(url));
         require(!urlExists[queryHash][urlHash], "URL already indexed for this query");
-        
+
         urlExists[queryHash][urlHash] = true;
-        searchIndex[queryHash].push(SearchResult({
-            urlHash: urlHash,
-            url: url,
-            curator: msg.sender,
-            upvotes: 0,
-            timestamp: block.timestamp
-        }));
+        searchIndex[queryHash].push(
+            SearchResult({urlHash: urlHash, url: url, curator: msg.sender, upvotes: 0, timestamp: block.timestamp})
+        );
 
         emit ResultAdded(queryHash, urlHash, url, msg.sender);
     }

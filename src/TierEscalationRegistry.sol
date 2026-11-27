@@ -5,14 +5,20 @@ import "./OperatorPrivileges.sol";
 /**
  * @title TierEscalationRegistry
  * @notice Enforces Lean Six Sigma escalation gates for customer support.
- *         AI can handle Tier 1, but Tier 2 MUST escalate to a human 
+ *         AI can handle Tier 1, but Tier 2 MUST escalate to a human
  *         after a maximum number of attempts. Prevents LTV bleed.
  */
 contract TierEscalationRegistry {
     OperatorPrivileges public immutable privileges;
 
-    enum Tier { TIER_1, TIER_2 }        // Tier 1: routine, Tier 2: exception/frustrated
-    enum Handler { AI, HUMAN }
+    enum Tier {
+        TIER_1, // Tier 1: routine, Tier 2: exception/frustrated
+        TIER_2
+    }
+    enum Handler {
+        AI,
+        HUMAN
+    }
 
     struct Ticket {
         bytes32 id;
@@ -136,8 +142,7 @@ contract TierEscalationRegistry {
         }
 
         // Detect the LTV bleed: Tier 2 closed by AI with low satisfaction
-        if (t.tier == Tier.TIER_2 && t.currentHandler == Handler.AI 
-            && satisfaction < MIN_SATISFACTION_THRESHOLD) {
+        if (t.tier == Tier.TIER_2 && t.currentHandler == Handler.AI && satisfaction < MIN_SATISFACTION_THRESHOLD) {
             emit CriticalDefectFlagged(ticketId, satisfaction);
         }
 

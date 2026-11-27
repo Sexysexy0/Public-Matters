@@ -7,10 +7,10 @@ import "../src/TechCouncilGovernance.sol";
 contract TechCouncilGovernanceTest is Test {
     OperatorPrivileges privileges;
     TechCouncilGovernance council;
-    
-    address op = vm.addr(1);      // The admin/oracle verifying experts
-    address dev1 = vm.addr(2);    // Expert 1
-    address dev2 = vm.addr(3);    // Expert 2
+
+    address op = vm.addr(1); // The admin/oracle verifying experts
+    address dev1 = vm.addr(2); // Expert 1
+    address dev2 = vm.addr(3); // Expert 2
     address politician = vm.addr(4); // Not an expert
 
     bytes32 constant POLICY_ID = keccak256("AI-Safety-Standards-2026");
@@ -25,7 +25,7 @@ contract TechCouncilGovernanceTest is Test {
         // 1. Verify Experts (Proof of Work: Repos/Contracts)
         vm.startPrank(op);
         council.verifyExpert(dev1, keccak256("github.com/dev1"), 100); // 100 weight
-        council.verifyExpert(dev2, keccak256("github.com/dev2"), 50);  // 50 weight
+        council.verifyExpert(dev2, keccak256("github.com/dev2"), 50); // 50 weight
         council.createProposal(POLICY_ID, keccak256("IPFS-Policy-Doc"));
         vm.stopPrank();
 

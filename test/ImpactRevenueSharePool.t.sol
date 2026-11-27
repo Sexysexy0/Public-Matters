@@ -6,8 +6,14 @@ import {ImpactRevenueSharePool} from "../contracts/ImpactRevenueSharePool.sol";
 
 contract MockOperatorPrivileges {
     mapping(address => bool) public ops;
-    function setOperator(address a, bool v) external { ops[a] = v; }
-    function isOperator(address a) external view returns (bool) { return ops[a]; }
+
+    function setOperator(address a, bool v) external {
+        ops[a] = v;
+    }
+
+    function isOperator(address a) external view returns (bool) {
+        return ops[a];
+    }
 }
 
 contract ImpactRevenueSharePoolTest is Test {
@@ -39,7 +45,7 @@ contract ImpactRevenueSharePoolTest is Test {
         pool.setWeight(contributor, 5000);
         vm.prank(contributor);
         pool.claimShare();
-        (, , , bool claimed) = pool.shares(contributor);
+        (,,, bool claimed) = pool.shares(contributor);
         assertTrue(claimed);
     }
 

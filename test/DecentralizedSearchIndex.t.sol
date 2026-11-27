@@ -7,10 +7,10 @@ import "../src/DecentralizedSearchIndex.sol";
 contract DecentralizedSearchIndexTest is Test {
     OperatorPrivileges privileges;
     DecentralizedSearchIndex search;
-    
+
     address op = vm.addr(1);
     address user = vm.addr(2);
-    
+
     bytes32 constant QUERY = keccak256("best pizza in malolos");
     string constant URL = "https://pizza-recommendation-blog.com";
 
@@ -24,9 +24,9 @@ contract DecentralizedSearchIndexTest is Test {
         // Operator adds pure link
         vm.prank(op);
         search.addResult(QUERY, URL);
-        
+
         bytes32 urlHash = keccak256(abi.encodePacked(URL));
-        
+
         // User upvotes
         vm.prank(user);
         search.upvoteResult(QUERY, urlHash);
@@ -40,7 +40,7 @@ contract DecentralizedSearchIndexTest is Test {
     function testCannotDuplicateURL() public {
         vm.startPrank(op);
         search.addResult(QUERY, URL);
-        
+
         vm.expectRevert("URL already indexed for this query");
         search.addResult(QUERY, URL);
         vm.stopPrank();

@@ -7,7 +7,7 @@ import "../contracts/AnonymousBallotShield.sol";
 contract AnonymousBallotShieldTest is Test {
     OperatorPrivileges privileges;
     AnonymousBallotShield ballot;
-    
+
     address op = vm.addr(1);
     address voter1 = vm.addr(2);
     address voter2 = vm.addr(3);
@@ -23,8 +23,8 @@ contract AnonymousBallotShieldTest is Test {
         ballot.createBallot("Approve Budget?", 1 days, 1 days);
 
         // FIX: 6 elements lang ang struct. 5 commas.
-        (, , uint256 revealDeadline, , , ) = ballot.ballots(0);
-        
+        (,, uint256 revealDeadline,,,) = ballot.ballots(0);
+
         console.log("Initial time:", block.timestamp);
         console.log("Reveal deadline:", revealDeadline);
 
@@ -54,7 +54,7 @@ contract AnonymousBallotShieldTest is Test {
         vm.prank(op);
         ballot.closeBallot(0);
 
-        (, , , , , AnonymousBallotShield.BallotStatus status) = ballot.ballots(0);
-        assertEq(uint(status), uint(uint(AnonymousBallotShield.BallotStatus.Closed)));
+        (,,,,, AnonymousBallotShield.BallotStatus status) = ballot.ballots(0);
+        assertEq(uint256(status), uint256(uint256(AnonymousBallotShield.BallotStatus.Closed)));
     }
 }

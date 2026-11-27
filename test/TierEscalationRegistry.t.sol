@@ -28,7 +28,7 @@ contract TierEscalationRegistryTest is Test {
         vm.startPrank(op);
         registry.logAIAttempt(TICKET_ID);
         registry.logAIAttempt(TICKET_ID);
-        
+
         // 3rd attempt MUST revert because Tier 2 escalation gate fires
         vm.expectRevert("AI violated escalation gate - must escalate to human");
         registry.logAIAttempt(TICKET_ID);

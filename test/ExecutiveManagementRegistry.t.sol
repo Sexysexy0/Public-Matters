@@ -6,8 +6,14 @@ import {ExecutiveManagementRegistry} from "../contracts/ExecutiveManagementRegis
 
 contract MockOperatorPrivileges {
     mapping(address => bool) public ops;
-    function setOperator(address a, bool v) external { ops[a] = v; }
-    function isOperator(address a) external view returns (bool) { return ops[a]; }
+
+    function setOperator(address a, bool v) external {
+        ops[a] = v;
+    }
+
+    function isOperator(address a) external view returns (bool) {
+        return ops[a];
+    }
 }
 
 contract ExecutiveManagementRegistryTest is Test {
@@ -29,7 +35,7 @@ contract ExecutiveManagementRegistryTest is Test {
         registry.approveDecision(did);
         vm.prank(operator);
         registry.executeDecision(did);
-        (, , , , , , , ExecutiveManagementRegistry.DecisionStatus status) = registry.decisions(did);
+        (,,,,,,, ExecutiveManagementRegistry.DecisionStatus status) = registry.decisions(did);
         assertEq(uint256(status), 2); // Executed
     }
 
@@ -38,7 +44,7 @@ contract ExecutiveManagementRegistryTest is Test {
         uint256 did = registry.proposeDecision("Bad hire", "Wrong fit", keccak256("evidence"), responsible);
         vm.prank(operator);
         registry.flagDecision(did, "Overspend");
-        (, , , , , , , ExecutiveManagementRegistry.DecisionStatus status) = registry.decisions(did);
+        (,,,,,,, ExecutiveManagementRegistry.DecisionStatus status) = registry.decisions(did);
         assertEq(uint256(status), 3); // Flagged
         assertEq(registry.flagCount(), 1);
     }
@@ -48,7 +54,7 @@ contract ExecutiveManagementRegistryTest is Test {
         uint256 kid = registry.addKpi("Revenue", 100 ether);
         vm.prank(operator);
         registry.updateKpi(kid, 120 ether);
-        (, , uint256 actual, bool met) = registry.kpis(kid);
+        (,, uint256 actual, bool met) = registry.kpis(kid);
         assertEq(actual, 120 ether);
         assertTrue(met);
     }
@@ -74,7 +80,7 @@ contract ExecutiveManagementRegistryTest is Test {
         uint256 did = registry.proposeDecision("Test", "Test", keccak256("evidence"), responsible);
         vm.prank(operator);
         registry.closeDecision(did);
-        (, , , , , , , ExecutiveManagementRegistry.DecisionStatus status) = registry.decisions(did);
+        (,,,,,,, ExecutiveManagementRegistry.DecisionStatus status) = registry.decisions(did);
         assertEq(uint256(status), 4); // Closed
     }
 }

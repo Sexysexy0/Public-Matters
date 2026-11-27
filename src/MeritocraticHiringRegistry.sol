@@ -11,7 +11,7 @@ contract MeritocraticHiringRegistry {
 
     struct Candidate {
         bytes32 credentialHash; // Hash of degree/TOR
-        uint256 skillScore;     // e.g., Board Exam Rating or Skill Points
+        uint256 skillScore; // e.g., Board Exam Rating or Skill Points
         bool isVerified;
     }
 
@@ -45,12 +45,12 @@ contract MeritocraticHiringRegistry {
      * @notice Universities/CHED/TESDA verify the candidate's credentials.
      * @dev No name, no photo. Just cryptographic proof of achievement.
      */
-    function verifyCandidate(address candidateWallet, bytes32 credentialHash, uint256 skillScore) external onlyOperator {
-        candidates[candidateWallet] = Candidate({
-            credentialHash: credentialHash,
-            skillScore: skillScore,
-            isVerified: true
-        });
+    function verifyCandidate(address candidateWallet, bytes32 credentialHash, uint256 skillScore)
+        external
+        onlyOperator
+    {
+        candidates[candidateWallet] =
+            Candidate({credentialHash: credentialHash, skillScore: skillScore, isVerified: true});
         emit CandidateVerified(candidateWallet, credentialHash, skillScore);
     }
 
@@ -78,14 +78,14 @@ contract MeritocraticHiringRegistry {
         require(j.isOpen, "Job is closed");
         require(c.isVerified, "Candidate not verified");
         require(!hasApplied[jobId][msg.sender], "Already applied");
-        
+
         // THE BACKER KILLER: Strict cryptographic requirement
         require(c.credentialHash == j.requiredCredentialHash, "Missing required credential");
         require(c.skillScore >= j.minimumSkillScore, "Skill score below minimum");
 
         hasApplied[jobId][msg.sender] = true;
         applicants[jobId].push(msg.sender);
-        
+
         emit ApplicationSubmitted(jobId, msg.sender);
     }
 

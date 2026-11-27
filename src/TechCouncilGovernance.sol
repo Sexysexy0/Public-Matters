@@ -4,8 +4,8 @@ import "./OperatorPrivileges.sol";
 
 /**
  * @title TechCouncilGovernance
- * @notice A meritocratic council for technology policy. 
- *         Voting power is based on verifiable technical contributions (proof of work), 
+ * @notice A meritocratic council for technology policy.
+ *         Voting power is based on verifiable technical contributions (proof of work),
  *         not political appointment.
  */
 contract TechCouncilGovernance {
@@ -13,7 +13,7 @@ contract TechCouncilGovernance {
 
     struct Expert {
         bytes32 proofOfWorkHash; // Hash of GitHub repo, deployed contract, or published paper
-        uint256 expertiseScore;  // Weight of their vote
+        uint256 expertiseScore; // Weight of their vote
         bool isVerified;
     }
 
@@ -28,7 +28,7 @@ contract TechCouncilGovernance {
     mapping(address => Expert) public experts;
     mapping(bytes32 => Proposal) public proposals;
     mapping(bytes32 => mapping(address => bool)) public hasVoted;
-    
+
     uint256 public totalProposals;
 
     event ExpertVerified(address indexed expert, bytes32 proofOfWorkHash, uint256 expertiseScore);
@@ -52,24 +52,20 @@ contract TechCouncilGovernance {
      * @param proofOfWorkHash Hash of their top repository or deployed smart contract.
      * @param expertiseScore Initial score based on their contribution.
      */
-    function verifyExpert(address expertAddress, bytes32 proofOfWorkHash, uint256 expertiseScore) external onlyOperator {
+    function verifyExpert(address expertAddress, bytes32 proofOfWorkHash, uint256 expertiseScore)
+        external
+        onlyOperator
+    {
         require(!experts[expertAddress].isVerified, "Already verified");
-        experts[expertAddress] = Expert({
-            proofOfWorkHash: proofOfWorkHash,
-            expertiseScore: expertiseScore,
-            isVerified: true
-        });
+        experts[expertAddress] =
+            Expert({proofOfWorkHash: proofOfWorkHash, expertiseScore: expertiseScore, isVerified: true});
         emit ExpertVerified(expertAddress, proofOfWorkHash, expertiseScore);
     }
 
     function createProposal(bytes32 proposalId, bytes32 policyDetailsHash) external onlyOperator {
         require(proposals[proposalId].id == bytes32(0), "Proposal exists");
         proposals[proposalId] = Proposal({
-            id: proposalId,
-            policyDetailsHash: policyDetailsHash,
-            votesFor: 0,
-            votesAgainst: 0,
-            executed: false
+            id: proposalId, policyDetailsHash: policyDetailsHash, votesFor: 0, votesAgainst: 0, executed: false
         });
         totalProposals++;
         emit ProposalCreated(proposalId, policyDetailsHash);
@@ -102,7 +98,7 @@ contract TechCouncilGovernance {
     function executeProposal(bytes32 proposalId) external onlyOperator {
         Proposal storage p = proposals[proposalId];
         require(!p.executed, "Already executed");
-        
+
         p.executed = true;
         bool passed = p.votesFor > p.votesAgainst;
         emit PolicyExecuted(proposalId, passed);
