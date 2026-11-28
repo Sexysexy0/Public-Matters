@@ -38,7 +38,7 @@ All contracts below are live on Sepolia and verified on Etherscan. Addresses are
 
 ### 4. Document tampering → `HumanProvenanceRegistry` + `AuthenticityOracle`
 - **HumanProvenanceRegistry:** `0xF45139F0944Bf994242EE0cFC0e539c3a86094d1`
-- **AuthenticityOracle:** `0x6A03a9280ba799aB79432d12C36F49f5f59Dc39e`
+- **AuthenticityOracle:** `0x25dDDbb840e485910e42Aa76ae70387F240315Db`
 - **Mechanism:** Every document submitted hashes to on-chain record. Tampering is detectable. Prior art is protected.
 - **On NLEE:** "Documents incomplete" (Ejercito) becomes a specific, verifiable claim. What was submitted? When? By whom? If a document was later altered, the hash mismatch flags it.
 
