@@ -53,3 +53,8 @@ All contracts below are deployed on Sepolia and bound to `OperatorPrivilegesV2` 
 
 ---
 *Prepared: 2026-11-28. Neutral structural analysis and contract mapping for labor transparency and collective bargaining integrity.*
+
+## CBA Negotiation & Mediation Escalation Layer (`CBAMediationRegistry`)
+
+- **Contract:** `src/CBAMediationRegistry.sol` (bound to `OperatorPrivilegesV2` at `0x1ec4a1fB4e8D297DE39b3995Bcbbd8c5e7fcEF98`).
+- **Mechanism:** Tracks negotiation rounds (`Management`, `Union`, `Mediator`), proposal hashes, and mediation deadlines (`Open` -> `Mediation` -> `Escalated` -> `Ratified` / `Closed`) so stale talks and counter-offers have an immutable audit trail before funds move through `PublicProjectMilestoneEscrow`.
