@@ -43,9 +43,9 @@ If you'd like to discuss, reply to this email and we'll schedule a 30-minute cal
 
 Respectfully,
 
-[Your name]
-[Entity name]
-[Contact]
+Emervin V. Gueco
+Emervin V. Gueco
+github.com/Sexysexy0/Public-Matters/issues
 
 ---
 *This email is not a sales pitch. It is an offer of free infrastructure to any utility interested in transparency. If declined, no further contact will be made.*

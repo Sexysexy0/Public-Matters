@@ -2,7 +2,7 @@
 
 **To:** Secretary, Department of Public Works and Highways
 **CC:** NLEE Project Management Office
-**From:** [Entity name]
+**From:** Emervin V. Gueco
 **Subject:** Free Transparency Pilot — NLEE Project Milestones
 **Date:** [YYYY-MM-DD]
 
@@ -41,7 +41,7 @@ We request a 30-minute meeting with the NLEE PMO to present the pilot design. If
 
 Respectfully,
 
-[Your name]
-[Title, Entity name]
-[Contact]
+Emervin V. Gueco
+Founder, Public-Matters
+github.com/Sexysexy0/Public-Matters/issues
 [Attachment: docs/case-nlee-padilla.md]

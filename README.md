@@ -86,7 +86,7 @@ forge test
 - **Test coverage:** 780 passing, 0 failures
 - **License:** MIT (public domain equivalent)
 - **Maintainer:** [Your entity name]
-- **Contact:** [email]
+- **Contact:** github.com/Sexysexy0/Public-Matters/issues
 
 ## The offer
 

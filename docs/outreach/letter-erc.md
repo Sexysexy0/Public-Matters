@@ -1,7 +1,7 @@
 # Letter to the Energy Regulatory Commission
 
 **To:** Chairperson and Commissioners, Energy Regulatory Commission
-**From:** [Entity name]
+**From:** Emervin V. Gueco
 **Subject:** Free Pilot Offer — On-Chain Transparency for System Loss Disclosure
 **Date:** [YYYY-MM-DD]
 
@@ -49,7 +49,7 @@ We request a 30-minute meeting to present the pilot design and answer any questi
 
 Respectfully,
 
-[Your name]
-[Title, Entity name]
-[Contact]
+Emervin V. Gueco
+Founder, Public-Matters
+github.com/Sexysexy0/Public-Matters/issues
 [Reference: docs/case-epira-system-loss.md — attached]

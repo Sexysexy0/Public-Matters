@@ -1,7 +1,7 @@
 # Letter to the Senate Blue Ribbon Committee
 
 **To:** Chairperson, Senate Committee on Accountability of Public Officers and Investigations (Blue Ribbon)
-**From:** [Entity name]
+**From:** Emervin V. Gueco
 **Subject:** Free Transparency Tool for NLEE Investigation
 **Date:** [YYYY-MM-DD]
 
@@ -38,7 +38,7 @@ We request a brief meeting with the Committee's technical staff to demonstrate t
 
 Respectfully,
 
-[Your name]
-[Title, Entity name]
-[Contact]
+Emervin V. Gueco
+Founder, Public-Matters
+github.com/Sexysexy0/Public-Matters/issues
 [Attachment: docs/case-nlee-padilla.md]

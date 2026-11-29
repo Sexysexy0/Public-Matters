@@ -1,7 +1,7 @@
 # Letter to the Senate Committee on Energy
 
 **To:** Chairperson, Senate Committee on Energy
-**From:** [Entity name]
+**From:** Emervin V. Gueco
 **Subject:** Technical Input for EPIRA Amendment — Free Transparency Infrastructure
 **Date:** [YYYY-MM-DD]
 
@@ -40,7 +40,7 @@ We are available at the Committee's convenience — in person, virtual, or as wr
 
 Respectfully,
 
-[Your name]
-[Title, Entity name]
-[Contact]
+Emervin V. Gueco
+Founder, Public-Matters
+github.com/Sexysexy0/Public-Matters/issues
 [Attachments: docs/case-epira-system-loss.md, docs/epira-draft-bill-framework.md]
