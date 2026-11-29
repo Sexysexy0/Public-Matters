@@ -81,3 +81,7 @@ exclude_lints = [
 #   uninitialized-local
 #   arbitrary-send-eth
 #   locked-ether
+
+# Gas defaults for OPV2-based contracts (Infura estimate unreliable)
+[profile.default.gas_reports]
+ignore = ["test/*", "src/mocks/*"]
