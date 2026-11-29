@@ -47,3 +47,7 @@ RECOGNITIONS_PRIVATE.md
 # Backups
 *.bak
 .workflow-backups/
+src/TestDeploy.sol
+signers.env
+*.env
+.env
