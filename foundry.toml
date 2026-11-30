@@ -1,4 +1,6 @@
 [profile.default]
+gas_reports = ["*"]
+gas_reports_ignore = ["test/*", "src/mocks/*"]
 src = "src"
 out = "out"
 libs = ["lib"]

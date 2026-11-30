@@ -2,7 +2,7 @@
 pragma solidity ^0.8.20;
 
 import "forge-std/Script.sol";
-import "../src/ProcurementTransparencyRegistry.sol";
+import "../src/sectors/civic-lgu/ProcurementTransparencyRegistry.sol";
 
 contract DeployProcurementTransparencyRegistry is Script {
     function run() external returns (ProcurementTransparencyRegistry deployed) {

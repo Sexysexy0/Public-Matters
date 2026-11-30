@@ -2,7 +2,7 @@
 pragma solidity ^0.8.24;
 
 import {Test} from "forge-std/Test.sol";
-import {CityCellRegistry} from "../src/CityCellRegistry.sol";
+import {CityCellRegistry} from "../src/sectors/civic-lgu/CityCellRegistry.sol";
 
 contract MockOperatorPrivileges {
     mapping(address => bool) public ops;

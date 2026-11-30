@@ -4,7 +4,7 @@ pragma solidity ^0.8.20;
 import "forge-std/Test.sol";
 import "../src/OperatorPrivileges.sol";
 import "../src/AIDecisionAudit.sol";
-import "../src/BudgetDeliberationRegistry.sol";
+import "../src/sectors/civic-lgu/BudgetDeliberationRegistry.sol";
 import "../src/BudgetAuditIntegrator.sol";
 import "../src/TieredApproval.sol";
 

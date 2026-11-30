@@ -2,7 +2,7 @@
 pragma solidity ^0.8.20;
 
 import "forge-std/Test.sol";
-import "../src/CivicBillClearingRegistry.sol";
+import "../src/sectors/civic-lgu/CivicBillClearingRegistry.sol";
 
 contract CivicBillClearingRegistryTest is Test {
     CivicBillClearingRegistry registry;

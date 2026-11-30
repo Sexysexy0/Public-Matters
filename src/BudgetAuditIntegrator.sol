@@ -3,7 +3,7 @@ pragma solidity ^0.8.20;
 
 import "./OperatorPrivileges.sol";
 import "./AIDecisionAudit.sol";
-import "./BudgetDeliberationRegistry.sol";
+import "./sectors/civic-lgu/BudgetDeliberationRegistry.sol";
 import "./TieredApproval.sol";
 
 /**

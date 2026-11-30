@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.20;
 import "./OperatorPrivileges.sol";
-import "./CivicSovereigntyRegistry.sol";
+import "./sectors/civic-lgu/CivicSovereigntyRegistry.sol";
 
 /**
  * @title HumanProvenanceRegistry
