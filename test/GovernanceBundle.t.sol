@@ -3,15 +3,15 @@ pragma solidity ^0.8.20;
 
 import "forge-std/Test.sol";
 import "../src/FairGovernanceFramework.sol";
-import "../src/AccountabilityArc.sol";
-import "../src/EvidenceRegistry.sol";
-import "../src/SkepticismProtocol.sol";
-import "../src/TransparencyLedger.sol";
-import "../src/VerificationCodex.sol";
+import "../src/archive/sketches/AccountabilityArc.sol";
+import "../src/archive/sketches/EvidenceRegistry.sol";
+import "../src/archive/sketches/SkepticismProtocol.sol";
+import "../src/archive/sketches/TransparencyLedger.sol";
+import "../src/archive/sketches/VerificationCodex.sol";
 import "../src/IntellectualDiversity.sol";
 import "../src/MarketAccountability.sol";
-import "../src/FundamentalEducation.sol";
-import "../src/ResearchDecentralization.sol";
+import "../src/archive/sketches/FundamentalEducation.sol";
+import "../src/archive/sketches/ResearchDecentralization.sol";
 
 contract GovernanceBundleTest is Test {
     FairGovernanceFramework governance;

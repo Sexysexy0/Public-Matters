@@ -4,7 +4,7 @@ pragma solidity ^0.8.20;
 import "forge-std/Script.sol";
 import "../src/OperatorPrivileges.sol";
 import "../src/CoalitionBuilder.sol";
-import "../src/SpeedOfTrust.sol";
+import "../src/archive/sketches/SpeedOfTrust.sol";
 import "../src/BrittleInstrument.sol";
 import "../src/InspirationIntimidation.sol";
 

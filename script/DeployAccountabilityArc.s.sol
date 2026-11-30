@@ -2,7 +2,7 @@
 pragma solidity ^0.8.20;
 
 import "forge-std/Script.sol";
-import "../src/AccountabilityArc.sol";
+import "../src/archive/sketches/AccountabilityArc.sol";
 
 contract DeployAccountabilityArc is Script {
     function run() external {

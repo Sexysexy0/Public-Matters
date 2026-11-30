@@ -2,7 +2,7 @@
 pragma solidity ^0.8.20;
 
 import "forge-std/Test.sol";
-import "../src/BluntAdvice.sol";
+import "../src/archive/sketches/BluntAdvice.sol";
 
 contract BluntAdviceTest is Test {
     BluntAdvice advice;

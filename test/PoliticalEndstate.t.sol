@@ -2,7 +2,7 @@
 pragma solidity ^0.8.20;
 
 import "forge-std/Test.sol";
-import "../src/PoliticalEndstate.sol";
+import "../src/archive/sketches/PoliticalEndstate.sol";
 
 contract PoliticalEndstateTest is Test {
     PoliticalEndstate endstate;

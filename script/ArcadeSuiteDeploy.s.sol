@@ -3,7 +3,7 @@ pragma solidity ^0.8.20;
 
 import "forge-std/Script.sol";
 import "../src/ArcadeGovernance.sol";
-import "../src/SymbolismFilter.sol";
+import "../src/archive/sketches/SymbolismFilter.sol";
 import "../src/ChildProtectionFund.sol";
 
 contract ArcadeSuiteDeploy is Script {

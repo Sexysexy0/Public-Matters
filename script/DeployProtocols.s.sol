@@ -2,9 +2,9 @@
 pragma solidity ^0.8.20;
 
 import "forge-std/Script.sol";
-import "../src/TransparencyLedger.sol";
+import "../src/archive/sketches/TransparencyLedger.sol";
 import "../src/LocalGovernanceOverride.sol";
-import "../src/ResourceCommons.sol";
+import "../src/archive/sketches/ResourceCommons.sol";
 
 contract DeployProtocols is Script {
     function run() external {

@@ -2,11 +2,11 @@
 pragma solidity ^0.8.20;
 
 import "forge-std/Script.sol";
-import "../src/BluntAdvice.sol";
-import "../src/CommandFeedback.sol";
-import "../src/HistoryLightedPath.sol";
-import "../src/PoliticalEndstate.sol";
-import "../src/DiplomaticNuance.sol";
+import "../src/archive/sketches/BluntAdvice.sol";
+import "../src/archive/sketches/CommandFeedback.sol";
+import "../src/archive/sketches/HistoryLightedPath.sol";
+import "../src/archive/sketches/PoliticalEndstate.sol";
+import "../src/archive/sketches/DiplomaticNuance.sol";
 
 contract LeadershipSuiteDeploy is Script {
     function run() external {

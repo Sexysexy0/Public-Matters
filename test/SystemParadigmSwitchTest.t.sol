@@ -2,7 +2,7 @@
 pragma solidity ^0.8.20;
 
 import "forge-std/Test.sol";
-import "../src/SystemParadigmSwitch.sol";
+import "../src/archive/sketches/SystemParadigmSwitch.sol";
 
 contract SystemParadigmSwitchTest is Test {
     SystemParadigmSwitch switcher;

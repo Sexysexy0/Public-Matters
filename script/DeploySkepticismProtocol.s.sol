@@ -2,7 +2,7 @@
 pragma solidity ^0.8.20;
 
 import "forge-std/Script.sol";
-import "../src/SkepticismProtocol.sol";
+import "../src/archive/sketches/SkepticismProtocol.sol";
 
 contract DeploySkepticismProtocol is Script {
     function run() external {

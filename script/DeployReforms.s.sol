@@ -2,10 +2,10 @@
 pragma solidity ^0.8.20;
 
 import "forge-std/Script.sol";
-import "../src/FundamentalEducation.sol";
+import "../src/archive/sketches/FundamentalEducation.sol";
 import "../src/IntellectualDiversity.sol";
 import "../src/MarketAccountability.sol";
-import "../src/ResearchDecentralization.sol";
+import "../src/archive/sketches/ResearchDecentralization.sol";
 
 /// @title Deploy Reforms Bundle
 /// @notice Deploys the four reform contracts to Sepolia

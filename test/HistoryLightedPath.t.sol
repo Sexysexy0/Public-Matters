@@ -2,7 +2,7 @@
 pragma solidity ^0.8.20;
 
 import "forge-std/Test.sol";
-import "../src/HistoryLightedPath.sol";
+import "../src/archive/sketches/HistoryLightedPath.sol";
 
 contract HistoryLightedPathTest is Test {
     HistoryLightedPath history;

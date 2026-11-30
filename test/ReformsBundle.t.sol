@@ -4,8 +4,8 @@ pragma solidity ^0.8.20;
 import "forge-std/Test.sol";
 import "../src/IntellectualDiversity.sol";
 import "../src/MarketAccountability.sol";
-import "../src/FundamentalEducation.sol";
-import "../src/ResearchDecentralization.sol";
+import "../src/archive/sketches/FundamentalEducation.sol";
+import "../src/archive/sketches/ResearchDecentralization.sol";
 
 contract ReformsBundleTest is Test {
     IntellectualDiversity diversity;
