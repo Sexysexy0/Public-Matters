@@ -1,0 +1,30 @@
+{
+  "identity": {
+    "name": "Emervin V. Gueco",
+    "role_class": "solo_operator_framework_author",
+    "summary": "Solo operator and framework author building open, verifiable infrastructure for governance, labor, and public accountability on-chain.",
+    "legal_entity_status": "pre_incorporation",
+    "license": "MIT"
+  },
+  "deliverables": {
+    "contracts_deployed": 25,
+    "contracts_verified": 25,
+    "tests_passing": 780,
+    "tests_failing": 0,
+    "case_studies": ["nlee_padilla", "epira_system_loss", "dole_118_12", "dole_inspection_failure"],
+    "outreach_letters": 8
+  },
+  "verification": {
+    "repo": "https://github.com/Sexysexy0/Public-Matters",
+    "network": "sepolia",
+    "deployer": "0x6bDf6D887038AB97957c2f57d05eDd0eb338589A",
+    "canonical_deployments": "docs/deployments.md"
+  },
+  "disclaimers": [
+    "No ownership of the Bitcoin protocol (ownerless by design).",
+    "No ownership of third-party share registers or listed companies.",
+    "No claim of control over regulators or government agencies.",
+    "Legal entity registration pending."
+  ],
+  "contact": "github.com/Sexysexy0/Public-Matters/issues"
+}
