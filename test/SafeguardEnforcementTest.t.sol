@@ -3,7 +3,7 @@ pragma solidity ^0.8.20;
 
 import "forge-std/Test.sol";
 import "../src/OperatorPrivileges.sol";
-import "../src/OperatorConsciousnessLedger.sol";
+import "../src/archive/experiments/OperatorConsciousnessLedger.sol";
 
 contract SafeguardEnforcementTest is Test {
     OperatorPrivileges privileges;

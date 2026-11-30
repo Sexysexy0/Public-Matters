@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 pragma solidity 0.8.35;
 
-import "../src/SonyCreativeResilience.sol";
+import "../src/archive/experiments/SonyCreativeResilience.sol";
 import "forge-std/Script.sol";
 
 contract DeploySonyResilience is Script {

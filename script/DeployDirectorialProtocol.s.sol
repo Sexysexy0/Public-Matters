@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 pragma solidity 0.8.35;
 
-import "../src/MythologicalDirectorialIntegrity.sol";
+import "../src/archive/experiments/MythologicalDirectorialIntegrity.sol";
 import "forge-std/Script.sol";
 
 contract DeployDirectorialProtocol is Script {

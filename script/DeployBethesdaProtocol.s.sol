@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 pragma solidity 0.8.35;
 
-import "../src/BethesdaQualityProtocol.sol";
+import "../src/archive/experiments/BethesdaQualityProtocol.sol";
 import "forge-std/Script.sol";
 
 contract DeployBethesdaProtocol is Script {

@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 pragma solidity 0.8.35;
 
-import "../src/SpiritualDataIntegrity.sol";
+import "../src/archive/experiments/SpiritualDataIntegrity.sol";
 import "forge-std/Script.sol";
 
 contract DeploySpiritualProtocol is Script {

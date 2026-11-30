@@ -3,7 +3,7 @@ pragma solidity ^0.8.20;
 
 import "forge-std/Test.sol";
 import "../src/OperatorPrivileges.sol";
-import "../src/RoyalCourtRegistry.sol";
+import "../src/archive/experiments/RoyalCourtRegistry.sol";
 import "../src/MarriageRegistry.sol";
 import "../src/GameplayQAOracle.sol";
 
