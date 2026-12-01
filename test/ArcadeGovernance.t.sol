@@ -7,15 +7,20 @@ import "../src/ArcadeGovernance.sol";
 contract ArcadeGovernanceTest is Test {
     ArcadeGovernance public arcade;
 
+    address voter2 = address(0x2);
+    address voter3 = address(0x3);
+    address attacker = address(0xBAD);
+
     function setUp() public {
         arcade = new ArcadeGovernance();
+        arcade.addMember(voter2);
+        arcade.addMember(voter3);
     }
 
     function testCreateAndVoteProposal() public {
         arcade.createProposal("Build the Wall Arcade");
         arcade.vote(0, true);
 
-        address voter2 = address(0x2);
         vm.prank(voter2);
         arcade.vote(0, true);
 
@@ -35,23 +40,45 @@ contract ArcadeGovernanceTest is Test {
     function testExecuteProposal() public {
         arcade.createProposal("Execute This");
 
-        // Vote 1: true (test address)
         arcade.vote(0, true);
 
-        // Vote 2: false (address 0x2)
-        address voter2 = address(0x2);
         vm.prank(voter2);
         arcade.vote(0, false);
 
-        // Vote 3: true (address 0x3) - tiebreaker!
-        address voter3 = address(0x3);
         vm.prank(voter3);
         arcade.vote(0, true);
 
-        // Now: votesFor = 2, votesAgainst = 1 -> execute!
         arcade.execute(0);
 
         (,,,, bool executed) = arcade.proposals(0);
         assertTrue(executed, "Should be executed");
+    }
+
+    function testNonMemberCannotVote() public {
+        arcade.createProposal("Members Only");
+
+        vm.prank(attacker);
+        vm.expectRevert("Not a member");
+        arcade.vote(0, true);
+    }
+
+    function testNonMemberCannotCreateProposal() public {
+        vm.prank(attacker);
+        vm.expectRevert("Not a member");
+        arcade.createProposal("Unauthorized");
+    }
+
+    function testCannotExecuteWithoutQuorum() public {
+        arcade.createProposal("Needs Quorum");
+        arcade.vote(0, true);
+
+        vm.expectRevert("Quorum not met");
+        arcade.execute(0);
+    }
+
+    function testOnlyOwnerCanAddMember() public {
+        vm.prank(attacker);
+        vm.expectRevert("Not owner");
+        arcade.addMember(attacker);
     }
 }
