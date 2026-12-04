@@ -3,7 +3,7 @@ import { execSync } from "node:child_process";
 import fs from "node:fs";
 
 const CONTRACT = "0x8a251f94D05Bf2E2B1ADc996237C9EEbB6054A3a";
-const RPC = process.env.SEPOLIA_RPC_URL || process.env.ETH_SEPOLIA_RPC || "sepolia";
+const RPC = process.env.SEPOLIA_RPC || process.env.SEPOLIA_RPC_URL || process.env.ETH_SEPOLIA_RPC || "sepolia";
 const FROM_BLOCK = process.env.FROM_BLOCK || "12268800";
 const OUT_FILE = process.env.OUT_FILE || "logs/tax_ledger_sepolia.csv";
 

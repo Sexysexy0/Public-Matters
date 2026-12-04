@@ -1,7 +1,5 @@
 [profile.default]
 evm_version = "cancun"
-gas_reports = ["*"]
-gas_reports_ignore = ["test/*", "src/mocks/*"]
 src = "src"
 out = "out"
 libs = ["lib"]
@@ -86,5 +84,3 @@ exclude_lints = [
 #   locked-ether
 
 # Gas defaults for OPV2-based contracts (Infura estimate unreliable)
-gas_reports = ["*"]
-gas_reports_ignore = ["test/*", "src/mocks/*"]
