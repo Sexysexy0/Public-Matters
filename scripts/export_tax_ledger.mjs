@@ -99,7 +99,7 @@ for (const log of fetchLogs(paySig)) {
   const w = decodeWords(log.data);
   const recipient = "0x" + log.topics[1].slice(26);
   const token = "0x" + log.topics[2].slice(26);
-  const dec = getDecimals(token);
+  const dec = Number(process.env.TOKEN_DECIMALS || "6");
   const netAmt = BigInt("0x" + w[0]);
   const taxWithheld = BigInt("0x" + w[1]);
   const gross = netAmt + taxWithheld;
