@@ -7,6 +7,31 @@ const RPC = process.env.SEPOLIA_RPC || process.env.SEPOLIA_RPC_URL || process.en
 const FROM_BLOCK = process.env.FROM_BLOCK || "12268800";
 const OUT_FILE = process.env.OUT_FILE || "logs/tax_ledger_sepolia.csv";
 
+const decimalCache = new Map();
+
+function getDecimals(token) {
+  if (!token || !token.startsWith("0x")) return 6;
+  const key = token.toLowerCase();
+  if (decimalCache.has(key)) return decimalCache.get(key);
+  try {
+    const res = execSync(`cast call ${token} "decimals()(uint8)" --rpc-url "${RPC}"`, { encoding: "utf8" }).trim();
+    const dec = Number(res);
+    if (!Number.isNaN(dec) && dec >= 0 && dec <= 36) {
+      decimalCache.set(key, dec);
+      return dec;
+    }
+  } catch {}
+  decimalCache.set(key, 6);
+  return 6;
+}
+
+function fmtUnits(rawBigInt, decimals = 6) {
+  const base = 10n ** BigInt(decimals);
+  const whole = rawBigInt / base;
+  const frac = (rawBigInt % base).toString().padStart(decimals, "0");
+  return `${whole}.${frac.slice(0, 2)}`;
+}
+
 function fetchLogs(sig) {
   try {
     const cmd = `cast logs --json --from-block ${FROM_BLOCK} --address ${CONTRACT} "${sig}" --rpc-url "${RPC}"`;
@@ -35,7 +60,7 @@ const rows = [
     "EventType",
     "SettlementOrCategory",
     "CounterpartyOrToken",
-    "GrossAmount_Raw",
+    "GrossAmount",
     "VAT_12Pct_CarvedOut",
     "Withholding_TaxReserved",
     "NetTreasuryOrPayout",
@@ -48,10 +73,10 @@ for (const log of fetchLogs(revSig)) {
   const w = decodeWords(log.data);
   const settlementId = BigInt("0x" + log.topics[1].slice(2)).toString();
   const payer = "0x" + log.topics[2].slice(26);
-  const gross = BigInt("0x" + w[0]).toString();
-  const vat = BigInt("0x" + w[1]).toString();
-  const taxRes = BigInt("0x" + w[2]).toString();
-  const netTreas = BigInt("0x" + w[3]).toString();
+  const gross = BigInt("0x" + w[0]);
+  const vat = BigInt("0x" + w[1]);
+  const taxRes = BigInt("0x" + w[2]);
+  const netTreas = BigInt("0x" + w[3]);
   const isDomPH = BigInt("0x" + w[4]) === 1n;
   const refHash = "0x" + w[5];
 
@@ -61,10 +86,10 @@ for (const log of fetchLogs(revSig)) {
     "REVENUE_ROUTED",
     `SETTLEMENT_${settlementId}`,
     payer,
-    gross,
-    vat,
-    taxRes,
-    netTreas,
+    fmtUnits(gross, 6),
+    fmtUnits(vat, 6),
+    fmtUnits(taxRes, 6),
+    fmtUnits(netTreas, 6),
     isDomPH ? "DOMESTIC_PH_12PCT_VAT" : "FOREIGN_EXPORT_0PCT_VAT",
     refHash
   ].join(","));
@@ -74,9 +99,10 @@ for (const log of fetchLogs(paySig)) {
   const w = decodeWords(log.data);
   const recipient = "0x" + log.topics[1].slice(26);
   const token = "0x" + log.topics[2].slice(26);
-  const netAmt = BigInt("0x" + w[0]).toString();
-  const taxWithheld = BigInt("0x" + w[1]).toString();
-  const gross = (BigInt(netAmt) + BigInt(taxWithheld)).toString();
+  const dec = getDecimals(token);
+  const netAmt = BigInt("0x" + w[0]);
+  const taxWithheld = BigInt("0x" + w[1]);
+  const gross = netAmt + taxWithheld;
   const invHash = "0x" + w[2];
   const strLen = Number(BigInt("0x" + w[4]));
   const strHex = w.slice(5).join("").slice(0, strLen * 2);
@@ -88,10 +114,10 @@ for (const log of fetchLogs(paySig)) {
     "AUDITABLE_PAYOUT",
     category,
     `${recipient}|${token}`,
-    gross,
-    "0",
-    taxWithheld,
-    netAmt,
+    fmtUnits(gross, dec),
+    "0.00",
+    fmtUnits(taxWithheld, dec),
+    fmtUnits(netAmt, dec),
     "WITHHOLDING_ISOLATED",
     invHash
   ].join(","));
