@@ -1,4 +1,5 @@
 [profile.default]
+evm_version = "cancun"
 gas_reports = ["*"]
 gas_reports_ignore = ["test/*", "src/mocks/*"]
 src = "src"
