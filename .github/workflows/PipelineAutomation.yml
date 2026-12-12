@@ -3,6 +3,7 @@ name: Pipeline Automation
 on:
   push:
     branches: [ "master", "main" ]
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -12,7 +13,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout Repository
-        uses: actions/checkout@v7.0.1
+        uses: actions/checkout@v4
 
       - name: Run Security and Pre-Submission Checks
         run: |
